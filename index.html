@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Pet Elephant 3D</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loading" class="loading-screen">Loading yummy food...</div>
+
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud">
+    <header class="hud-top">
+      <h1>Ellie 🐘</h1>
+      <div id="mood-badge" class="mood-badge">Happy</div>
+    </header>
+
+    <div class="stats-row">
+      <div class="stat-pill"><span>❤️</span><div class="mini-bar"><div id="health-bar" class="fill health"></div></div></div>
+      <div class="stat-pill"><span>⚡</span><div class="mini-bar"><div id="energy-bar" class="fill energy"></div></div></div>
+      <div class="stat-pill"><span>😵</span><div class="mini-bar"><div id="stress-bar" class="fill stress"></div></div></div>
+      <div class="stat-pill"><span>🤝</span><div class="mini-bar"><div id="bond-bar" class="fill bond"></div></div></div>
+    </div>
+
+    <nav class="room-nav">
+      <button type="button" data-room="kitchen" class="active">🍽️ Kitchen</button>
+      <button type="button" data-room="bedroom">🛏️ Bedroom</button>
+      <button type="button" data-room="bathroom">🛁 Bathroom</button>
+      <button type="button" data-room="living">💬 Living</button>
+      <button type="button" data-room="play">🎮 Play</button>
+    </nav>
+
+    <button type="button" id="reset-btn" class="ghost reset-btn">Reset</button>
+  </div>
+
+  <div id="food-menu" class="food-menu hidden"></div>
+
+  <div id="play-picker" class="modal hidden" aria-hidden="true">
+    <div class="modal-content play-picker-content">
+      <div class="modal-header">
+        <h2>Play with Ellie!</h2>
+        <button type="button" id="close-play-picker" class="ghost" aria-label="Close">✕</button>
+      </div>
+      <p class="play-picker-hint">Pick a game in the play room</p>
+      <div class="play-picker-btns">
+        <button type="button" id="play-xo-btn" class="play-game-btn">⭕ Tic-Tac-Toe</button>
+        <button type="button" id="play-runner-btn" class="play-game-btn runner">🏃 Ellie Run</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="xo-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Tic-Tac-Toe vs Ellie</h2>
+        <button type="button" id="close-xo" class="ghost" aria-label="Close">✕</button>
+      </div>
+      <p id="xo-status">You are X. Ellie is O.</p>
+      <div id="xo-board" class="xo-board"></div>
+      <button type="button" id="xo-restart" class="ghost">New round</button>
+    </div>
+  </div>
+
+  <div id="runner-modal" class="modal runner-modal hidden" aria-hidden="true">
+    <div class="runner-wrap">
+      <canvas id="runner-canvas"></canvas>
+      <div class="runner-top-hud">
+        <div class="runner-stat">🏆 <span id="runner-score">0</span></div>
+        <div class="runner-stat">🪙 <span id="runner-coins">0</span></div>
+        <button type="button" id="close-runner" class="ghost runner-close" aria-label="Close">✕</button>
+      </div>
+      <div id="runner-gameover" class="runner-gameover hidden">
+        <h2>Game Over!</h2>
+        <p id="runner-final-score">Score: 0</p>
+        <button type="button" id="runner-restart" class="play-game-btn">Run Again</button>
+        <button type="button" id="runner-quit" class="ghost runner-quit">Back to room</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="js/state.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/tictactoe.js"></script>
+  <script src="js/templeRun.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
